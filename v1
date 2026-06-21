@@ -16,44 +16,36 @@ local POWERS = {"UpgradeStack","BuyNext","Manage","WalkSpeed","ClickFruitValue"}
 
 -- ===== Needed =====
 local TARGET_NAMES = {
-    --------------------------------------------------------
     "Lemon stand", "Cash Register", "Juicer", "Cup Stand", "Billboard",
     "Sugar Mixer", "Street Fliers", "Ice Maker", "BOGO Deals",
-    ---------------------------------------------------------
     "LemonDash", "Dash Manager", "Higher Fees", "Company Vehicle",
     "LemonDash Plus", "Dash Exterior Sign", "Tips", "Express Delivery",
     "Mobile App", "Special Deals", "Rewards Points", "Influencer Collabs",
     "Drone Delivery",
-    ---------------------------------------------------------
     "Lemon Depot", "Depot Manager", "Bigger Fleet", "Refrigerated Trucks",
     "Automated Loading", "Automated Boxing", "GPS Logistics", "Toll Evasion",
     "Delivery Insurance", "Even Bigger Fleet", "Wholesale Pricing",
     "Depot Exterior Sign", "Truck Branding", "Lemon Commercials",
     "Turbochargers", "Self-Driving Trucks", "Citrus Fuel Lines",
-    ---------------------------------------------------------
     "Lemon Trading", "Expert Brokers", "Trading Manager", "Obfuscated Finances",
     "Lemon NFTs", "Crypto Miners", "Offshore Banking", "Faster Terminals",
     "Hype Generators", "Lemon Monopoly", "Celebrity Pumpers", "Trading Exterior Displays",
     "More Displays", "Trading Bots", "24 Hour Trading", "Go Public",
-    ---------------------------------------------------------
     "Lemon Labs", "Labs Manager", "Government Funding", "Lemon Based Computing",
     "AI Researchers", "Gene Splicing", "Genetic Patents", "Citrus Based Fuel",
     "LemonAI", "Nano Tech", "Fuel Deliveries", "Experimental Testing",
     "Climate Control", "Labs Exterior Sign", "Trading Exterior Sign",
     "Lemon Reactor", "Lemon Accelerator",
-    ---------------------------------------------------------
     "Lemon Robotics", "Robotics Manager", "Giga Lemon Factory", "Citrus Lubricant",
     "Nanobot Farm", "Robot Employees", "Efficient Assembly", "Military Contracts",
     "Overseas Production", "Cyber Lemons", "Growable Batteries", "Vertical Integration",
-    "Sun Exposure", "Lemon Domination", 
-    ---------------------------------------------------------
+    "Sun Exposure", "Lemon Domination",
     "Lemon Republic", "Republic Manager", "Central Bank", "Lemon Subsidies",
     "Bank Expansion", "National Monument", "Automatic Voting", "Public Citrus Works",
     "Robotics Exterior Signs", "Robot Overclocking", "Regenerative Robots", "Lifelong Terms", "Centralized Power",
     "Lemon Propaganda", "Lemon Tariffs", "Corporate Lobbying", "Personal Aides",
-    ---------------------------------------------------------
     "LemonX", "X Manager", "Alien Negotiators", "Lemon Cryo Storage", "Lemon Teleportation",
-    "Lemon Space Port", "Intergalactic Lemon Trade", "Space Agriculture", "Rocket Reuse"
+    "Lemon Space Port",
 }
 
 local function isTargetName(objName)
@@ -534,7 +526,7 @@ end
 local pFarm = makeTab("Farm", "🌱")
 makeToggle(pFarm, "Auto Buy", "Buy needed only", "buy")
 makeToggle(pFarm, "Auto Upgrade", "Upgrade automatically", "upgrade")
-makeToggle(pFarm, "Auto Click Fruit", "Click Fruit (đúng cấu trúc, delay 0.7s)", "click")
+makeToggle(pFarm, "Auto Click Fruit", "Click Fruit", "click")
 sectionInfo(pFarm, "<font color='#8A8F9C'>Join discord: discord.gg/42P2MqjmuN</font>")
 
 -- ===== Tạo tab Misc =====
@@ -542,7 +534,7 @@ local pMisc = makeTab("Misc", "⚙️")
 makeToggle(pMisc, "Walk Speed", "Apply custom walk speed", "walkSpeedEnabled")
 makeSlider(pMisc, "Walk Speed Value", "walkSpeedValue", 16, 500, 16, "")
 makeToggle(pMisc, "Anti-AFK", "Never get idle-kicked", "antiafk")
-sectionInfo(pMisc, "<font color='#8A8F9C'>RightCtrl hides the menu  •  drag the header to move</font>")
+sectionInfo(pMisc, "<font color='#8A8F9C'>tiktok: @iamhalisvn</font>")
 
 selectTab("Farm")
 
@@ -606,16 +598,37 @@ minB.MouseButton1Click:Connect(function()
     logoButton.Visible = true
 end)
 
-logoButton.MouseButton1Click:Connect(function()
-    isMinimized = false
-    logoButton.Visible = false
-    main.Visible = true
+-- ===== Sự kiện nút thu nhỏ =====
+minB.MouseButton1Click:Connect(function()
+    -- Nếu UI đang hiện, ẩn UI và hiện logo (nếu logo chưa hiện)
+    if main.Visible then
+        main.Visible = false
+        logoButton.Visible = true
+    else
+        -- Nếu UI đang ẩn, hiện UI và ẩn logo
+        main.Visible = true
+        logoButton.Visible = false
+    end
 end)
 
+-- ===== Sự kiện click logo (toggle UI) =====
+logoButton.MouseButton1Click:Connect(function()
+    -- Toggle UI, logo luôn hiện (không thay đổi)
+    main.Visible = not main.Visible
+    -- Đảm bảo logo vẫn hiện (nếu đang ẩn do trạng thái khác)
+    logoButton.Visible = true
+end)
+
+-- ===== Sự kiện RightCtrl =====
 UserInputService.InputBegan:Connect(function(i, gpe)
     if gpe then return end
     if i.KeyCode == Enum.KeyCode.RightControl then
         if logoButton.Visible then
+            -- Nếu logo đang hiện, chỉ toggle UI, giữ logo
+            main.Visible = not main.Visible
+            logoButton.Visible = true  -- đảm bảo logo vẫn hiện
+        else
+            -- Nếu logo chưa hiện (chưa thu nhỏ), xử lý như cũ
             if main.Visible then
                 main.Visible = false
                 logoButton.Visible = true
@@ -623,8 +636,6 @@ UserInputService.InputBegan:Connect(function(i, gpe)
                 main.Visible = true
                 logoButton.Visible = false
             end
-        else
-            main.Visible = not main.Visible
         end
     end
 end)
@@ -794,6 +805,7 @@ task.spawn(function()
         end
     end
 end)
+
 -- 4. ANTI AFK
 lp.Idled:Connect(function()
     if S.antiafk then
