@@ -53,7 +53,7 @@ local TARGET_NAMES = {
     "Lemon Propaganda", "Lemon Tariffs", "Corporate Lobbying", "Personal Aides",
     ---------------------------------------------------------
     "LemonX", "X Manager", "Alien Negotiators", "Lemon Cryo Storage", "Lemon Teleportation",
-    "Lemon Space Port", 
+    "Lemon Space Port", "Intergalactic Lemon Trade", "Space Agriculture", "Rocket Reuse"
 }
 
 local function isTargetName(objName)
